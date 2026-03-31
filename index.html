@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Kalei's Baby Shower Planning Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;500;600&family=Dancing+Script:wght@600&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --honey:#F5A623;--hl:#FFF3DC;--hd:#C47D0A;
+  --red:#E05C4B;--rl:#FDECEA;
+  --green:#6BAA5E;--gl:#EAF4E8;
+  --sky:#87CEEB;--sl:#EAF6FD;
+  --brown:#6B4C2A;--cream:#FFF8ED;
+  --text:#2C2C2A;--muted:#888780;
+  --border:rgba(0,0,0,0.1);--sur:#ffffff;--sur2:#f7f4ef
+}
+
+html{font-size:16px}
+body{font-family:'Nunito',sans-serif;background:var(--cream);min-height:100vh;position:relative;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(circle at 15% 20%,rgba(245,166,35,0.12) 60px,transparent 60px),
+    radial-gradient(circle at 85% 15%,rgba(245,166,35,0.09) 45px,transparent 45px),
+    radial-gradient(circle at 50% 8%,rgba(245,166,35,0.07) 35px,transparent 35px),
+    radial-gradient(circle at 10% 55%,rgba(196,125,10,0.07) 30px,transparent 30px),
+    radial-gradient(circle at 90% 60%,rgba(196,125,10,0.07) 40px,transparent 40px),
+    radial-gradient(circle at 30% 85%,rgba(245,166,35,0.08) 50px,transparent 50px),
+    radial-gradient(circle at 75% 80%,rgba(245,166,35,0.08) 35px,transparent 35px);}
+
+.app{position:relative;z-index:1;max-width:720px;margin:0 auto}
+
+/* HEADER */
+.hdr{background:var(--honey);text-align:center;padding:1.2rem 4rem 1rem;position:relative;overflow:hidden}
+.hdr::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,0.06) 0,rgba(255,255,255,0.06) 8px,transparent 8px,transparent 16px)}
+.hdr-inner{position:relative;z-index:1}
+.hdr h1{font-family:'Playfair Display',serif;font-size:clamp(1.2rem,5vw,1.65rem);color:var(--brown);line-height:1.25}
+.hdr .sub1{font-family:'Dancing Script',cursive;font-size:clamp(1rem,4vw,1.25rem);color:var(--brown);opacity:.85;margin-top:2px}
+.hdr .sub2{font-size:clamp(0.65rem,2.5vw,0.78rem);color:var(--brown);opacity:.7;margin-top:3px;font-style:italic}
+.bee{font-size:1rem;display:inline-block;animation:wob 3s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-5px) rotate(5deg)}}
+.hdr-deco{position:absolute;top:0;bottom:0;width:50px;opacity:.18}
+.hdr-deco.left{left:0}.hdr-deco.right{right:0;transform:scaleX(-1)}
+
+/* TABS */
+.tabs{display:flex;background:var(--sur);border-bottom:0.5px solid var(--border);overflow-x:auto;position:sticky;top:0;z-index:100;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-width:60px;padding:0.7rem 0.5rem;text-align:center;font-size:0.62rem;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2.5px solid transparent;border-top:none;border-left:none;border-right:none;background:none;white-space:nowrap;transition:all 0.2s;font-family:'Nunito',sans-serif;touch-action:manipulation}
+.tab.active{color:var(--hd);border-bottom-color:var(--honey)}
+.tab:hover:not(.active){background:var(--hl)}
+
+/* CONTENT */
+.con{padding:0.85rem;max-width:680px;margin:0 auto}
+.panel{display:none}.panel.active{display:block}
+
+/* CARD */
+.card{background:rgba(255,255,255,0.92);border:0.5px solid rgba(245,166,35,0.25);border-radius:12px;padding:0.9rem;margin-bottom:0.75rem}
+.ct{font-family:'Playfair Display',serif;font-size:0.95rem;color:var(--brown);margin-bottom:0.7rem}
+
+/* INPUTS — larger touch targets on mobile */
+input,select,textarea{width:100%;padding:0.6rem 0.75rem;border:0.5px solid var(--border);border-radius:8px;font-size:1rem;font-family:'Nunito',sans-serif;background:rgba(255,248,237,0.8);color:var(--text);margin-bottom:0.5rem;-webkit-appearance:none;appearance:none}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--honey);box-shadow:0 0 0 3px rgba(245,166,35,0.15)}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888780' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:2rem}
+
+/* BUTTONS — minimum 44px touch target */
+.btn{padding:0.6rem 1rem;border-radius:8px;font-size:0.82rem;font-weight:600;font-family:'Nunito',sans-serif;cursor:pointer;border:none;transition:all 0.15s;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;touch-action:manipulation}
+.bh{background:var(--honey);color:var(--brown)}.bh:active{background:var(--hd);color:white}
+.bg{background:var(--green);color:white}.bg:active{opacity:.88}
+.bb{background:#2980b9;color:white}.bb:active{opacity:.88}
+.bpur{background:#8e44ad;color:white}.bpur:active{opacity:.88}
+.bx{background:transparent;border:0.5px solid var(--border);color:var(--muted)}.bx:active{background:var(--sur2)}
+.bred{background:var(--red);color:white}.bred:active{opacity:.85}
+.bsm{padding:0.45rem 0.8rem;font-size:0.76rem;min-height:36px}
+.btn:active{transform:scale(0.97)}
+
+/* LAYOUT HELPERS */
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>input,.row>select,.row>button{min-width:0}
+
+/* STATS GRIDS */
+.stats{display:grid;gap:7px;margin-bottom:0.8rem}
+.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.s4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:400px){.s4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sc{background:rgba(255,243,220,0.7);border-radius:8px;padding:0.6rem 0.4rem;text-align:center;border:0.5px solid rgba(245,166,35,0.2)}
+.sn{font-size:1.25rem;font-weight:600;color:var(--hd)}.sl2{font-size:0.63rem;color:var(--muted);margin-top:2px}
+
+/* PROGRESS */
+.pb{background:var(--sur2);border-radius:99px;height:6px;overflow:hidden;margin-top:0.6rem}
+.pf{height:100%;border-radius:99px;background:var(--green);transition:width 0.4s}
+
+/* BADGES */
+.badge{font-size:0.65rem;font-weight:600;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.by{background:var(--gl);color:var(--green)}.bn2{background:var(--rl);color:var(--red)}.bp2{background:var(--hl);color:var(--hd)}.bi{background:var(--sl);color:#2980b9}
+
+/* GUEST ITEMS */
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--hl);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:600;color:var(--hd);flex-shrink:0}
+.gi{display:flex;align-items:center;gap:9px;padding:0.55rem 0;border-bottom:0.5px solid var(--border)}
+.gi:last-child{border-bottom:none}
+.gn{font-weight:600;font-size:0.85rem;flex:1;min-width:0}.ge{font-size:0.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* UPLOAD ZONE */
+.uzone{border:1.5px dashed var(--honey);border-radius:10px;padding:1rem;text-align:center;background:rgba(255,243,220,0.5);cursor:pointer;transition:all 0.2s;touch-action:manipulation}
+.uzone:active{background:rgba(255,233,176,0.7)}
+.uzone p{font-size:0.78rem;color:var(--brown);margin-top:0.3rem}
+
+/* CHIPS */
+.chip{background:var(--gl);color:var(--green);border-radius:99px;padding:3px 10px;font-size:0.71rem;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.chipx{cursor:pointer;opacity:.5;padding:2px;touch-action:manipulation}.chipx:active{opacity:1}
+
+/* LABELS */
+.slabel{font-size:0.71rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;display:block}
+
+/* FILTER PILLS */
+.fil{padding:5px 10px;border-radius:99px;font-size:0.72rem;font-weight:600;cursor:pointer;border:0.5px solid var(--border);background:var(--sur2);color:var(--muted);font-family:'Nunito',sans-serif;transition:all 0.15s;touch-action:manipulation;min-height:34px;display:inline-flex;align-items:center}
+.fil.act{background:var(--honey);color:var(--brown);border-color:var(--honey)}
+.fb{display:flex;gap:6px;flex-wrap:wrap;margin-top:0.55rem}
+
+/* SEND TAGS */
+.send-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+.gtag{background:var(--hl);color:var(--brown);border-radius:99px;padding:4px 10px;font-size:0.75rem;display:inline-flex;align-items:center;gap:4px}
+.gtag-x{cursor:pointer;opacity:.5;touch-action:manipulation}.gtag-x:active{opacity:1}
+
+/* INVITE GRID */
+.inv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:0.5rem}
+@media(min-width:480px){.inv-grid{grid-template-columns:repeat(4,1fr)}}
+.ithumb{border-radius:10px;overflow:hidden;cursor:pointer;border:2.5px solid transparent;transition:all 0.18s;position:relative;touch-action:manipulation}
+.ithumb.sel{border-color:var(--honey)}.ithumb:active{border-color:#F5A62388}
+.selbadge{position:absolute;top:5px;right:5px;background:var(--honey);color:var(--brown);border-radius:99px;font-size:0.62rem;font-weight:600;padding:2px 6px;display:none}
+.ithumb.sel .selbadge{display:block}
+.tlabel{background:var(--sur);padding:4px 6px;font-size:0.67rem;font-weight:600;color:var(--brown);text-align:center;border-top:0.5px solid var(--border)}
+
+/* INVITE PREVIEW */
+.prev-area{background:rgba(255,243,220,0.5);border-radius:10px;padding:0.75rem;display:flex;justify-content:center;border:0.5px solid rgba(245,166,35,0.2)}
+.share-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:0.8rem}
+.share-row .btn{flex:1;min-width:120px}
+
+/* SHOPPING ITEMS */
+.ic{background:rgba(255,255,255,0.85);border:0.5px solid rgba(245,166,35,0.2);border-radius:10px;padding:0.85rem;margin-bottom:0.65rem}
+.ith2{width:50px;height:50px;border-radius:8px;flex-shrink:0;background:var(--hl);display:flex;align-items:center;justify-content:center;font-size:1.2rem;border:0.5px solid var(--border);overflow:hidden}
+.ith2 img{width:100%;height:100%;object-fit:cover}
+
+/* ACTIVITY CARDS */
+.act-card{background:rgba(255,255,255,0.9);border:0.5px solid rgba(245,166,35,0.25);border-radius:12px;padding:0.9rem;margin-bottom:0.75rem}
+.act-thumb{width:72px;height:64px;border-radius:8px;flex-shrink:0;background:var(--hl);display:flex;align-items:center;justify-content:center;font-size:1.5rem;border:0.5px solid var(--border);overflow:hidden}
+.act-thumb img{width:100%;height:100%;object-fit:cover}
+.vote-btn{padding:0.5rem 1rem;border-radius:99px;font-size:0.82rem;font-weight:600;font-family:'Nunito',sans-serif;cursor:pointer;border:1.5px solid var(--honey);background:transparent;color:var(--hd);transition:all 0.15s;display:inline-flex;align-items:center;gap:5px;min-height:40px;touch-action:manipulation}
+.vote-btn.voted{background:var(--honey);color:var(--brown)}
+.vote-btn:active:not(.voted){background:var(--hl)}
+.vote-bar{height:6px;border-radius:99px;background:var(--honey);transition:width 0.4s}
+.vote-bar-bg{background:rgba(245,166,35,0.15);border-radius:99px;overflow:hidden;margin-top:6px}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--brown);color:white;padding:0.7rem 1.2rem;border-radius:10px;font-size:0.82rem;font-weight:500;z-index:9999;opacity:0;transition:all 0.3s;pointer-events:none;white-space:nowrap;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* MODALS */
+.mwrap{display:none;position:fixed;inset:0;background:rgba(107,76,42,0.4);z-index:500;align-items:flex-end;justify-content:center;padding:0}
+@media(min-width:480px){.mwrap{align-items:center;padding:1rem}}
+.mwrap.open{display:flex}
+.modal{background:var(--sur);border-radius:16px 16px 0 0;padding:1.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));max-width:100%;width:100%;border:0.5px solid rgba(245,166,35,0.3);max-height:90vh;overflow-y:auto}
+@media(min-width:480px){.modal{border-radius:14px;padding:1.35rem;max-width:400px;max-height:85vh}}
+.modal h3{font-family:'Playfair Display',serif;color:var(--brown);margin-bottom:0.85rem;font-size:1rem}
+
+/* SHARE BANNER */
+.share-banner{background:rgba(255,243,220,0.9);border:1px solid rgba(245,166,35,0.4);border-radius:10px;padding:0.75rem;display:flex;align-items:center;gap:8px;margin-bottom:0.75rem;flex-wrap:wrap}
+.share-link{font-size:0.72rem;color:var(--hd);font-weight:600;word-break:break-all;flex:1;min-width:0}
+
+/* GRID LAYOUT FIXES FOR MOBILE */
+.guest-add-grid{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:420px){.guest-add-grid{grid-template-columns:1fr 1fr}}
+.guest-add-row{display:flex;gap:8px;margin-top:8px}
+.guest-add-row input{flex:1;margin:0}
+
+.shop-top-row{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:420px){.shop-top-row{grid-template-columns:1fr auto}}
+.shop-top-row select{width:100%}
+@media(min-width:420px){.shop-top-row select{width:140px}}
+
+.inv-detail-grid{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:420px){.inv-detail-grid{grid-template-columns:1fr 1fr}}
+
+.recip-grid{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:380px){.recip-grid{grid-template-columns:1fr 1fr}}
+
+.search-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:0.7rem}
+.search-header input{width:100%;max-width:160px}
+
+/* PHOTO GALLERY */
+#gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:7px}
+
+/* BOTTOM SAFE AREA */
+.con{padding-bottom:calc(0.85rem + env(safe-area-inset-bottom))}
+
+/* RESPONSIVE TWEAKS */
+@media(max-width:380px){
+  .hdr h1{font-size:1.1rem}
+  .tab{min-width:52px;font-size:0.58rem;padding:0.65rem 0.2rem}
+  .sn{font-size:1.1rem}
+  .share-row .btn{font-size:0.74rem;padding:0.5rem 0.6rem}
+}
+
+@media(min-width:600px){
+  .hdr{padding:1.5rem 5rem 1.2rem}
+  .hdr h1{font-size:1.65rem}
+  .con{padding:1rem}
+  input,select,textarea{font-size:0.85rem}
+  .modal{border-radius:14px}
+  .mwrap{align-items:center}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="hdr">
+  <svg class="hdr-deco left" viewBox="0 0 60 200" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="30" cy="80" rx="22" ry="20" fill="#F5A623"/>
+    <ellipse cx="14" cy="66" rx="9" ry="8" fill="#F5A623"/><ellipse cx="46" cy="66" rx="9" ry="8" fill="#F5A623"/>
+    <ellipse cx="30" cy="84" rx="12" ry="9" fill="#FACCAA"/>
+    <circle cx="25" cy="76" r="2.5" fill="#4A2800"/><circle cx="35" cy="76" r="2.5" fill="#4A2800"/>
+    <path d="M26 85 Q30 89 34 85" stroke="#4A2800" stroke-width="1" fill="none"/>
+    <rect x="18" y="102" width="24" height="18" rx="4" fill="#F5A623"/>
+    <rect x="15" y="100" width="30" height="5" rx="2" fill="#C47D0A"/>
+    <ellipse cx="10" cy="150" rx="5" ry="8" fill="#6BAA5E" transform="rotate(-20 10 150)"/>
+    <ellipse cx="20" cy="160" rx="5" ry="9" fill="#6BAA5E" transform="rotate(10 20 160)"/>
+    <polygon points="25,170 35,164 45,170 45,182 35,188 25,182" fill="#F5A623" opacity=".5"/>
+    <polygon points="10,185 20,179 30,185 30,197 20,203 10,197" fill="#F5A623" opacity=".35"/>
+  </svg>
+  <svg class="hdr-deco right" viewBox="0 0 60 200" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="30" cy="80" rx="22" ry="20" fill="#F5A623"/>
+    <ellipse cx="14" cy="66" rx="9" ry="8" fill="#F5A623"/><ellipse cx="46" cy="66" rx="9" ry="8" fill="#F5A623"/>
+    <ellipse cx="30" cy="84" rx="12" ry="9" fill="#FACCAA"/>
+    <circle cx="25" cy="76" r="2.5" fill="#4A2800"/><circle cx="35" cy="76" r="2.5" fill="#4A2800"/>
+    <path d="M26 85 Q30 89 34 85" stroke="#4A2800" stroke-width="1" fill="none"/>
+    <rect x="18" y="102" width="24" height="18" rx="4" fill="#F5A623"/>
+    <rect x="15" y="100" width="30" height="5" rx="2" fill="#C47D0A"/>
+    <ellipse cx="10" cy="150" rx="5" ry="8" fill="#6BAA5E" transform="rotate(-20 10 150)"/>
+    <ellipse cx="20" cy="160" rx="5" ry="9" fill="#6BAA5E" transform="rotate(10 20 160)"/>
+    <polygon points="25,170 35,164 45,170 45,182 35,188 25,182" fill="#F5A623" opacity=".5"/>
+    <polygon points="10,185 20,179 30,185 30,197 20,203 10,197" fill="#F5A623" opacity=".35"/>
+  </svg>
+  <div class="hdr-inner">
+    <div><span class="bee">🐝</span> <span class="bee" style="animation-delay:.6s">🍯</span> <span class="bee" style="animation-delay:1.2s">🐝</span></div>
+    <h1>Kalei's Baby Shower<br>Planning Hub</h1>
+    <div class="sub1">Chloi Clementine</div>
+    <div class="sub2">oh bother, how exciting!</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('guests',this)">👥 Guests</button>
+  <button class="tab" onclick="showTab('shop',this)">🛒 Shopping</button>
+  <button class="tab" onclick="showTab('invite',this)">✉️ Invites</button>
+  <button class="tab" onclick="showTab('rsvp',this)">📋 RSVP</button>
+  <button class="tab" onclick="showTab('activities',this)">🎮 Activities</button>
+  <button class="tab" onclick="showTab('uploads',this)">📷 Uploads</button>
+</div>
+
+<div class="con">
+
+<div class="share-banner">
+  <span style="font-size:1rem">🔗</span>
+  <div style="flex:1;min-width:0">
+    <div style="font-size:0.71rem;font-weight:600;color:var(--brown);margin-bottom:2px">Share this planning hub</div>
+    <div class="share-link" id="share-url">Loading...</div>
+  </div>
+  <button class="btn bh bsm" onclick="copyPageLink()" style="flex-shrink:0">Copy</button>
+</div>
+
+<!-- GUESTS -->
+<div id="tab-guests" class="panel active">
+  <div class="stats s4">
+    <div class="sc"><div class="sn" id="sg-tot">0</div><div class="sl2">Total</div></div>
+    <div class="sc"><div class="sn" id="sg-yes" style="color:var(--green)">0</div><div class="sl2">Coming</div></div>
+    <div class="sc"><div class="sn" id="sg-pend" style="color:var(--hd)">0</div><div class="sl2">Pending</div></div>
+    <div class="sc"><div class="sn" id="sg-no" style="color:var(--red)">0</div><div class="sl2">Can't come</div></div>
+  </div>
+  <div class="card">
+    <div class="ct">🍯 Add a guest</div>
+    <div class="guest-add-grid">
+      <input id="gn" placeholder="Full name" style="margin:0">
+      <input id="ge" placeholder="Email" style="margin:0">
+    </div>
+    <div class="guest-add-row">
+      <input id="gp" placeholder="Phone (optional)">
+      <button class="btn bh" onclick="addGuest()" style="flex-shrink:0">Add</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="search-header">
+      <div class="ct" style="margin:0">🌿 Guest list</div>
+      <input id="gsearch" placeholder="Search..." oninput="renderGuests()" style="margin:0;font-size:0.83rem;padding:0.4rem 0.65rem">
+    </div>
+    <div id="glist"><div style="text-align:center;padding:1.5rem;color:var(--muted);font-size:0.84rem">No guests yet — add some above!</div></div>
+  </div>
+</div>
+
+<!-- SHOPPING -->
+<div id="tab-shop" class="panel">
+  <div class="stats s3">
+    <div class="sc"><div class="sn" id="sh-tot">0</div><div class="sl2">Total</div></div>
+    <div class="sc"><div class="sn" id="sh-bought" style="color:var(--green)">0</div><div class="sl2">Purchased</div></div>
+    <div class="sc"><div class="sn" id="sh-need" style="color:var(--hd)">0</div><div class="sl2">Needed</div></div>
+  </div>
+  <div class="pb" style="margin-bottom:0.8rem"><div class="pf" id="sh-bar" style="width:0%"></div></div>
+  <div class="card">
+    <div class="ct">🛍 Add a party item</div>
+    <div class="shop-top-row">
+      <input id="shname" placeholder="Item name" style="margin:0">
+      <select id="shcat" style="margin:0">
+        <option>Decorations</option><option>Food & Drinks</option><option>Games</option>
+        <option>Favors</option><option>Clothing</option><option>Baby Gear</option><option>Other</option>
+      </select>
+    </div>
+    <input id="shlink" placeholder="Paste a link (Amazon, Target, Pinterest...)" style="margin-top:8px">
+    <input id="shprice" placeholder="Estimated price (e.g. $24)">
+    <textarea id="shnote" rows="2" placeholder="Notes..." style="resize:none"></textarea>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="uzone" style="flex:1;padding:0.6rem" onclick="document.getElementById('shimg').click()">
+        <span style="font-size:1rem">📸</span>
+        <p style="margin-top:2px;font-size:0.75rem">Tap to add photo</p>
+      </div>
+      <input type="file" id="shimg" style="display:none" accept="image/*" onchange="prevShImg(event)">
+      <div id="shprev" style="width:58px;height:58px;border-radius:8px;border:0.5px solid var(--border);background:var(--sur2);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden"><span style="font-size:1.1rem">🎀</span></div>
+    </div>
+    <button class="btn bh" onclick="addShopItem()" style="width:100%;margin-top:10px">Add to party list</button>
+  </div>
+  <div class="card">
+    <div class="search-header">
+      <div class="ct" style="margin:0">🛒 Shopping list</div>
+      <input id="shsearch" placeholder="Search..." oninput="renderShop()" style="margin:0;font-size:0.83rem;padding:0.4rem 0.65rem">
+    </div>
+    <div class="fb">
+      <button class="fil act" onclick="setShF('all',this)">All</button>
+      <button class="fil" onclick="setShF('needed',this)">Needed</button>
+      <button class="fil" onclick="setShF('claimed',this)">Claimed</button>
+      <button class="fil" onclick="setShF('bought',this)">Purchased</button>
+    </div>
+    <div id="shoplist" style="margin-top:0.65rem"><div style="text-align:center;padding:1.5rem;color:var(--muted);font-size:0.84rem">No items yet 🍯</div></div>
+  </div>
+</div>
+
+<!-- INVITES -->
+<div id="tab-invite" class="panel">
+  <div class="card">
+    <div class="ct">🍯 Step 1 — Party details</div>
+    <div class="inv-detail-grid">
+      <div><span class="slabel">Date & time</span><input id="idate" type="datetime-local" style="margin:0"></div>
+      <div><span class="slabel">Location</span><input id="iloc" placeholder="Venue or address" style="margin:0"></div>
+    </div>
+    <div style="margin-top:8px"><span class="slabel">RSVP contact</span><input id="irsvp" placeholder="e.g. Text Sarah at (555) 123-4567" style="margin:0"></div>
+    <div style="margin-top:8px"><span class="slabel">Personal note (optional)</span><textarea id="inote" rows="2" placeholder="A sweet little message..." style="margin:0;resize:none"></textarea></div>
+    <button class="btn bh" onclick="applyInvDetails()" style="margin-top:8px;width:100%">Update previews ↓</button>
+  </div>
+
+  <div class="card">
+    <div class="ct">🎨 Step 2 — Choose or upload a design</div>
+    <div class="inv-grid" id="inv-thumbs">
+      <div class="ithumb sel" id="it0" onclick="selInv(0)"><div class="selbadge">✓</div>
+        <svg viewBox="0 0 160 200" style="display:block;width:100%">
+          <rect width="160" height="200" fill="#FFF8E7"/>
+          <rect x="6" y="6" width="148" height="188" rx="6" fill="none" stroke="#C47D0A" stroke-width="3"/>
+          <rect x="10" y="10" width="140" height="180" rx="5" fill="none" stroke="#C47D0A" stroke-width="1" stroke-dasharray="4,3"/>
+          <polygon points="40,18 50,12 60,18 60,30 50,36 40,30" fill="#F5A623" opacity=".65"/>
+          <polygon points="60,18 70,12 80,18 80,30 70,36 60,30" fill="#F5A623" opacity=".4"/>
+          <polygon points="100,18 110,12 120,18 120,30 110,36 100,30" fill="#F5A623" opacity=".5"/>
+          <ellipse cx="80" cy="72" rx="26" ry="24" fill="#F5A623"/>
+          <ellipse cx="62" cy="58" rx="10" ry="9" fill="#F5A623"/><ellipse cx="98" cy="58" rx="10" ry="9" fill="#F5A623"/>
+          <ellipse cx="62" cy="58" rx="7" ry="6" fill="#FACCAA"/><ellipse cx="98" cy="58" rx="7" ry="6" fill="#FACCAA"/>
+          <ellipse cx="80" cy="76" rx="14" ry="11" fill="#FACCAA"/>
+          <circle cx="74" cy="67" r="3" fill="#4A2800"/><circle cx="86" cy="67" r="3" fill="#4A2800"/>
+          <circle cx="75" cy="66" r="1" fill="white"/><circle cx="87" cy="66" r="1" fill="white"/>
+          <path d="M75 76 Q80 80 85 76" stroke="#4A2800" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <ellipse cx="72" cy="74" rx="4" ry="2.5" fill="#E8A090" opacity=".7"/>
+          <ellipse cx="88" cy="74" rx="4" ry="2.5" fill="#E8A090" opacity=".7"/>
+          <path d="M60 90 Q80 95 100 90 L102 105 Q80 112 58 105 Z" fill="#E05C4B"/>
+          <rect x="68" y="108" width="24" height="18" rx="4" fill="#F5A623"/>
+          <rect x="65" y="106" width="30" height="5" rx="2" fill="#C47D0A"/>
+          <text x="80" y="121" font-family="Nunito,sans-serif" font-size="7" fill="#6B4C2A" text-anchor="middle" font-weight="600">HUNNY</text>
+          <text x="80" y="142" font-family="'Dancing Script',cursive" font-size="15" fill="#6B4C2A" text-anchor="middle">Baby Shower</text>
+          <text x="80" y="154" font-family="Nunito,sans-serif" font-size="9" fill="#8B6347" text-anchor="middle">for Kalei</text>
+          <line x1="30" y1="159" x2="130" y2="159" stroke="#C47D0A" stroke-width=".8" opacity=".5"/>
+          <text x="80" y="170" font-family="Nunito,sans-serif" font-size="8" fill="#6B4C2A" text-anchor="middle" id="t1d">Date TBD</text>
+          <text x="80" y="181" font-family="Nunito,sans-serif" font-size="8" fill="#6B4C2A" text-anchor="middle" id="t1l">Location TBD</text>
+          <text x="80" y="192" font-family="Nunito,sans-serif" font-size="7.5" fill="#8B6347" text-anchor="middle" id="t1r">RSVP TBD</text>
+        </svg>
+        <div class="tlabel">Winnie the Pooh</div>
+      </div>
+      <div class="ithumb" id="it1" onclick="selInv(1)"><div class="selbadge">✓</div>
+        <svg viewBox="0 0 160 200" style="display:block;width:100%">
+          <rect width="160" height="200" fill="#FDF6F0"/>
+          <circle cx="20" cy="20" r="18" fill="#F4C0D1"/><circle cx="18" cy="22" r="11" fill="#D4537E"/>
+          <ellipse cx="35" cy="12" rx="6" ry="10" fill="#6BAA5E" transform="rotate(-30 35 12)"/>
+          <circle cx="140" cy="20" r="18" fill="#F4C0D1"/><circle cx="142" cy="22" r="11" fill="#D4537E"/>
+          <circle cx="20" cy="180" r="18" fill="#F4C0D1"/><circle cx="18" cy="178" r="11" fill="#D4537E"/>
+          <circle cx="140" cy="180" r="18" fill="#F4C0D1"/><circle cx="142" cy="178" r="11" fill="#D4537E"/>
+          <circle cx="80" cy="70" r="16" fill="#F4C0D1"/><circle cx="80" cy="70" r="8" fill="#D4537E"/>
+          <circle cx="68" cy="68" r="11" fill="#F4C0D1"/><circle cx="92" cy="68" r="11" fill="#F4C0D1"/>
+          <circle cx="74" cy="60" r="11" fill="#F4C0D1"/><circle cx="86" cy="60" r="11" fill="#F4C0D1"/>
+          <ellipse cx="55" cy="72" rx="5" ry="8" fill="#6BAA5E" transform="rotate(-20 55 72)"/>
+          <ellipse cx="105" cy="72" rx="5" ry="8" fill="#6BAA5E" transform="rotate(20 105 72)"/>
+          <text x="80" y="102" font-family="Nunito,sans-serif" font-size="8" fill="#9C6B7A" text-anchor="middle">you are invited to a</text>
+          <text x="80" y="118" font-family="'Playfair Display',serif" font-size="18" fill="#7C3D52" text-anchor="middle" font-style="italic">Baby Shower</text>
+          <text x="80" y="131" font-family="Lora,serif" font-size="8" fill="#9C6B7A" text-anchor="middle">in honor of</text>
+          <text x="80" y="148" font-family="'Dancing Script',cursive" font-size="18" fill="#D4537E" text-anchor="middle">Kalei</text>
+          <line x1="35" y1="154" x2="125" y2="154" stroke="#D4537E" stroke-width=".7" opacity=".5"/>
+          <text x="80" y="165" font-family="Lora,serif" font-size="8" fill="#7C3D52" text-anchor="middle" id="t2d">Date TBD</text>
+          <text x="80" y="175" font-family="Lora,serif" font-size="8" fill="#7C3D52" text-anchor="middle" id="t2l">Location TBD</text>
+          <text x="80" y="186" font-family="Lora,serif" font-size="7.5" fill="#9C6B7A" text-anchor="middle" id="t2r">RSVP TBD</text>
+        </svg>
+        <div class="tlabel">Soft floral</div>
+      </div>
+      <div class="ithumb" id="it2" onclick="selInv(2)"><div class="selbadge">✓</div>
+        <svg viewBox="0 0 160 200" style="display:block;width:100%">
+          <rect width="160" height="200" fill="#FAFAFA"/>
+          <rect x="0" y="0" width="160" height="8" fill="#F5A623"/>
+          <rect x="0" y="192" width="160" height="8" fill="#F5A623"/>
+          <line x1="20" y1="20" x2="20" y2="80" stroke="#F5A623" stroke-width="1" opacity=".4"/>
+          <line x1="140" y1="120" x2="140" y2="180" stroke="#F5A623" stroke-width="1" opacity=".4"/>
+          <circle cx="20" cy="20" r="3" fill="#F5A623" opacity=".5"/>
+          <circle cx="140" cy="120" r="3" fill="#F5A623" opacity=".5"/>
+          <text x="80" y="45" font-family="Nunito,sans-serif" font-size="8" fill="#888780" text-anchor="middle" letter-spacing="1">PLEASE JOIN US</text>
+          <text x="80" y="82" font-family="'Dancing Script',cursive" font-size="24" fill="#F5A623" text-anchor="middle">Baby Shower</text>
+          <text x="80" y="100" font-family="Nunito,sans-serif" font-size="8" fill="#888780" text-anchor="middle">FOR</text>
+          <text x="80" y="122" font-family="Nunito,sans-serif" font-size="20" fill="#2C2C2A" font-weight="600" text-anchor="middle">Kalei</text>
+          <line x1="30" y1="130" x2="130" y2="130" stroke="#F5A623" stroke-width="1.5"/>
+          <text x="80" y="148" font-family="Nunito,sans-serif" font-size="8" fill="#5F5E5A" text-anchor="middle" id="t3d">Date TBD</text>
+          <text x="80" y="160" font-family="Nunito,sans-serif" font-size="8" fill="#5F5E5A" text-anchor="middle" id="t3l">Location TBD</text>
+          <text x="80" y="172" font-family="Nunito,sans-serif" font-size="7.5" fill="#888780" text-anchor="middle" id="t3r">RSVP TBD</text>
+        </svg>
+        <div class="tlabel">Modern minimal</div>
+      </div>
+      <div class="ithumb" id="it3" onclick="selInv(3)"><div class="selbadge">✓</div>
+        <svg viewBox="0 0 160 200" style="display:block;width:100%">
+          <rect width="160" height="200" fill="#FBF6EE"/>
+          <path d="M30 200 L30 90 Q30 30 80 30 Q130 30 130 90 L130 200" fill="none" stroke="#C47B5A" stroke-width="2" opacity=".3"/>
+          <ellipse cx="30" cy="88" rx="4" ry="12" fill="#8BA888" transform="rotate(-30 30 88)" opacity=".8"/>
+          <ellipse cx="130" cy="88" rx="4" ry="12" fill="#8BA888" transform="rotate(30 130 88)" opacity=".8"/>
+          <circle cx="80" cy="30" r="8" fill="#C47B5A" opacity=".25"/><circle cx="80" cy="30" r="5" fill="#C47B5A" opacity=".4"/>
+          <text x="80" y="62" font-family="Lora,serif" font-size="8" fill="#8B6347" text-anchor="middle" font-style="italic">a little one is on the way</text>
+          <text x="80" y="94" font-family="'Dancing Script',cursive" font-size="22" fill="#5C3D1E" text-anchor="middle">Baby Shower</text>
+          <text x="80" y="132" font-family="'Dancing Script',cursive" font-size="22" fill="#C47B5A" text-anchor="middle">Kalei</text>
+          <text x="80" y="152" font-family="Lora,serif" font-size="8" fill="#5C3D1E" text-anchor="middle" id="t4d">Date TBD</text>
+          <text x="80" y="163" font-family="Lora,serif" font-size="8" fill="#5C3D1E" text-anchor="middle" id="t4l">Location TBD</text>
+          <text x="80" y="174" font-family="Lora,serif" font-size="7.5" fill="#8B6347" text-anchor="middle" id="t4r">RSVP TBD</text>
+        </svg>
+        <div class="tlabel">Boho garden</div>
+      </div>
+      <div class="ithumb" id="it-upload" style="border-style:dashed;border-color:var(--honey);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:110px;background:rgba(255,243,220,0.4)" onclick="document.getElementById('custominv').click()">
+        <span style="font-size:1.3rem">➕</span>
+        <div style="font-size:0.68rem;color:var(--hd);font-weight:600;margin-top:4px;text-align:center;padding:0 6px">Upload your own</div>
+        <div style="font-size:0.6rem;color:var(--muted);margin-top:2px">JPG, PNG, PDF</div>
+      </div>
+      <input type="file" id="custominv" style="display:none" accept="image/*,application/pdf" onchange="addCustomInv(event)">
+    </div>
+    <div style="margin-top:0.6rem">
+      <button class="btn bx bsm" onclick="openEditModal()">✏️ Edit invite text</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">✉️ Step 3 — Preview & send</div>
+    <div class="prev-area"><div id="bigprev" style="width:100%;max-width:280px"></div></div>
+    <div style="margin-top:0.85rem">
+      <span class="slabel">Recipient (for email/text)</span>
+      <div class="recip-grid">
+        <input id="recname" placeholder="Recipient name" style="margin:0">
+        <input id="reccontact" placeholder="Email or phone" style="margin:0">
+      </div>
+    </div>
+    <div class="share-row">
+      <button class="btn bb" onclick="doEmail()">📧 Email</button>
+      <button class="btn bpur" onclick="doSMS()">💬 Text</button>
+      <button class="btn bx" onclick="doCopy()">📋 Copy</button>
+    </div>
+    <div id="sharenote" style="font-size:0.73rem;color:var(--muted);margin-top:7px;line-height:1.5"></div>
+  </div>
+
+  <div class="card">
+    <div class="ct">📬 Send to guests</div>
+    <div class="send-tags" id="sendtags"></div>
+    <div style="display:flex;gap:8px;margin-bottom:7px">
+      <input id="sendq" placeholder="Search guests..." oninput="renderSendDrop()" style="margin:0;flex:1">
+      <button class="btn bx bsm" onclick="addAllGuests()" style="flex-shrink:0">All</button>
+    </div>
+    <div id="senddrop" style="max-height:160px;overflow-y:auto;border:0.5px solid var(--border);border-radius:8px;display:none"></div>
+    <button class="btn bh" onclick="sendInvites()" style="width:100%;margin-top:10px">🐝 Send invites</button>
+  </div>
+</div>
+
+<!-- RSVP -->
+<div id="tab-rsvp" class="panel">
+  <div class="card">
+    <div class="ct">📊 RSVP overview</div>
+    <div class="stats s4">
+      <div class="sc"><div class="sn" id="ry" style="color:var(--green)">0</div><div class="sl2">Yes</div></div>
+      <div class="sc"><div class="sn" id="rn" style="color:var(--red)">0</div><div class="sl2">No</div></div>
+      <div class="sc"><div class="sn" id="rm" style="color:#9b59b6">0</div><div class="sl2">Maybe</div></div>
+      <div class="sc"><div class="sn" id="rp" style="color:var(--hd)">0</div><div class="sl2">Pending</div></div>
+    </div>
+    <div class="pb"><div class="pf" id="rbar" style="width:0%"></div></div>
+    <p style="font-size:0.71rem;color:var(--muted);margin-top:5px;text-align:right" id="rpct">0% responded</p>
+  </div>
+  <div class="card">
+    <div class="ct">📝 Update RSVP</div>
+    <div id="rlist"><div style="text-align:center;padding:1.5rem;color:var(--muted);font-size:0.84rem">Add guests first!</div></div>
+  </div>
+</div>
+
+<!-- ACTIVITIES -->
+<div id="tab-activities" class="panel">
+  <div class="stats s3">
+    <div class="sc"><div class="sn" id="act-tot">0</div><div class="sl2">Activities</div></div>
+    <div class="sc"><div class="sn" id="act-votes" style="color:var(--green)">0</div><div class="sl2">Total votes</div></div>
+    <div class="sc"><div class="sn" id="act-top" style="color:var(--hd);font-size:0.75rem;padding-top:4px;line-height:1.2">—</div><div class="sl2">Leading</div></div>
+  </div>
+  <div class="card">
+    <div class="ct">🎈 Add an activity idea</div>
+    <input id="act-name" placeholder="Activity name (e.g. Baby shower bingo)">
+    <input id="act-link" placeholder="Link to activity idea (optional)">
+    <textarea id="act-desc" rows="2" placeholder="Description or notes..." style="resize:none"></textarea>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="uzone" style="flex:1;padding:0.6rem" onclick="document.getElementById('act-img-input').click()">
+        <span style="font-size:1rem">📸</span>
+        <p style="margin-top:2px;font-size:0.75rem">Tap to add photo</p>
+      </div>
+      <input type="file" id="act-img-input" style="display:none" accept="image/*" onchange="prevActImg(event)">
+      <div id="act-prev" style="width:58px;height:58px;border-radius:8px;border:0.5px solid var(--border);background:var(--sur2);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden"><span style="font-size:1rem">🎮</span></div>
+    </div>
+    <button class="btn bh" onclick="addActivity()" style="width:100%;margin-top:10px">Add activity idea</button>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;flex-wrap:wrap;gap:6px">
+      <div class="ct" style="margin:0">🗳 Vote on activities</div>
+      <div style="font-size:0.72rem;color:var(--muted)">Tap 🐝 to vote!</div>
+    </div>
+    <div style="margin-bottom:0.65rem">
+      <span class="slabel" style="margin-bottom:4px">Your name (for voting)</span>
+      <div style="display:flex;gap:8px">
+        <input id="voter-name" placeholder="Enter your name..." style="margin:0;flex:1">
+        <button class="btn bh bsm" onclick="saveVoter()" style="flex-shrink:0">Save</button>
+      </div>
+      <div id="voter-saved" style="font-size:0.72rem;color:var(--green);margin-top:3px;display:none"></div>
+    </div>
+    <div id="act-list"><div style="text-align:center;padding:2rem;color:var(--muted);font-size:0.84rem">No activities yet! 🎈</div></div>
+  </div>
+</div>
+
+<!-- UPLOADS -->
+<div id="tab-uploads" class="panel">
+  <div class="card">
+    <div class="ct">🌼 Shared gallery</div>
+    <div class="uzone" onclick="document.getElementById('galinput').click()">
+      <div style="font-size:1.6rem">🍯</div>
+      <p><strong>Tap to upload</strong> photos, gifts, or files</p>
+      <p style="opacity:.6;font-size:0.71rem">JPG, PNG, PDF — anything welcome</p>
+    </div>
+    <input type="file" id="galinput" style="display:none" multiple onchange="handleGal(event)">
+    <input id="galcap" placeholder="Caption or note..." style="margin-top:9px">
+    <div id="gallery">
+      <div style="aspect-ratio:1;border-radius:8px;background:var(--sl);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.1rem;border:0.5px solid var(--border)">🎀<span style="font-size:0.61rem;color:var(--muted);margin-top:3px">Add photos</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">🎁 Gift wishlist</div>
+    <div id="giftlist"><div style="text-align:center;padding:1rem;color:var(--muted);font-size:0.84rem">No gift notes yet</div></div>
+    <div style="display:flex;gap:8px;margin-top:0.7rem">
+      <input id="giftinput" placeholder="e.g. Baby monitor — Target" style="margin:0;flex:1">
+      <button class="btn bh" onclick="addGift()" style="flex-shrink:0">Add</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /con -->
+</div><!-- /app -->
+
+<!-- CLAIM MODAL -->
+<div class="mwrap" id="claimmod">
+  <div class="modal">
+    <h3>🛒 Log a purchase</h3>
+    <p style="font-size:0.82rem;color:var(--muted);margin-bottom:0.8rem" id="claimitem"></p>
+    <span class="slabel">Your name</span>
+    <input id="claimname" placeholder="e.g. Auntie Sarah" style="margin-bottom:8px">
+    <span class="slabel">Status</span>
+    <select id="claimstatus" style="margin-bottom:12px">
+      <option value="claimed">Planning to buy this</option>
+      <option value="bought">Already purchased it!</option>
+    </select>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn bx" onclick="closeModal('claimmod')">Cancel</button>
+      <button class="btn bh" onclick="submitClaim()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="mwrap" id="confmod">
+  <div class="modal">
+    <h3 id="conf-t">Confirm</h3>
+    <p id="conf-b" style="font-size:0.84rem;color:var(--muted);margin-bottom:1rem;line-height:1.6"></p>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn bx" onclick="closeModal('confmod')">Cancel</button>
+      <button class="btn bh" id="confok">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT INVITE MODAL -->
+<div class="mwrap" id="editmod">
+  <div class="modal">
+    <h3>✏️ Edit invite wording</h3>
+    <span class="slabel">Headline</span>
+    <input id="edit-headline" value="Baby Shower" style="margin-bottom:8px">
+    <span class="slabel">Subtitle / for line</span>
+    <input id="edit-subtitle" value="for Kalei" style="margin-bottom:8px">
+    <span class="slabel">Date override</span>
+    <input id="edit-date" placeholder="e.g. Saturday, June 14 at 2 PM" style="margin-bottom:8px">
+    <span class="slabel">Location override</span>
+    <input id="edit-loc" placeholder="e.g. The Garden Room, Burbank" style="margin-bottom:8px">
+    <span class="slabel">RSVP override</span>
+    <input id="edit-rsvp" placeholder="e.g. RSVP by June 1 to Chloi" style="margin-bottom:12px">
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn bx" onclick="closeModal('editmod')">Cancel</button>
+      <button class="btn bh" onclick="saveEdits()">Save & update</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let guests=[],shopItems=[],gifts=[],activities=[],sendTo=[];
+let gId=1,shId=1,actId=1,shFilter='all',pendClaimId=null,pendShImg=null,pendActImg=null,invSel=0;
+let invDets={date:'',loc:'',rsvp:'',note:''};
+let customInvites=[];
+let voterName='';
+let invOverrides={headline:'Baby Shower',subtitle:'for Kalei',date:'',loc:'',rsvp:''};
+
+window.addEventListener('load',()=>{
+  document.getElementById('share-url').textContent=window.location.href;
+  renderBigPrev();
+});
+
+function showTab(n,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+n).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n==='rsvp')renderRsvp();
+  if(n==='invite'){renderSendDrop();renderBigPrev();}
+  if(n==='activities')updActStats();
+}
+
+function toast(m){
+  const t=document.getElementById('toast');
+  t.textContent=m;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+function openConf(title,body,cb){
+  document.getElementById('conf-t').textContent=title;
+  document.getElementById('conf-b').textContent=body;
+  document.getElementById('confok').onclick=()=>{closeModal('confmod');cb();};
+  document.getElementById('confmod').classList.add('open');
+}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function ini(n){return n.split(' ').map(w=>w[0]||'').join('').toUpperCase().slice(0,2)}
+function copyPageLink(){
+  navigator.clipboard.writeText(window.location.href)
+    .then(()=>toast('🔗 Link copied!'))
+    .catch(()=>toast('Copy the URL from your browser bar'));
+}
+
+/* ── GUESTS ── */
+function addGuest(){
+  const name=document.getElementById('gn').value.trim();
+  const email=document.getElementById('ge').value.trim();
+  const phone=document.getElementById('gp').value.trim();
+  if(!name){toast('Please enter a name');return;}
+  guests.push({id:gId++,name,email,phone,rsvp:'pending',invited:false});
+  ['gn','ge','gp'].forEach(id=>document.getElementById(id).value='');
+  renderGuests();updGStats();toast('🌟 '+name+' added!');
+}
+function renderGuests(){
+  const q=(document.getElementById('gsearch').value||'').toLowerCase();
+  const el=document.getElementById('glist');
+  const f=guests.filter(g=>g.name.toLowerCase().includes(q)||g.email.toLowerCase().includes(q));
+  if(!f.length){el.innerHTML='<div style="text-align:center;padding:1.5rem;color:var(--muted);font-size:0.84rem">No guests found</div>';return;}
+  el.innerHTML=f.map(g=>`
+    <div class="gi">
+      <div class="avatar">${ini(g.name)}</div>
+      <div style="flex:1;min-width:0">
+        <div class="gn">${g.name}</div>
+        <div class="ge">${g.email||'No email'}${g.phone?' · '+g.phone:''}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">
+        <span class="badge ${g.rsvp==='yes'?'by':g.rsvp==='no'?'bn2':'bp2'}">${g.rsvp==='yes'?'Coming':g.rsvp==='no'?"No":'Pending'}</span>
+        ${g.invited?'<span class="badge bi">Invited</span>':''}
+        <button class="btn bx bsm" onclick="removeGuest(${g.id})" style="color:var(--red);border:none;padding:4px 8px;min-height:32px">✕</button>
+      </div>
+    </div>`).join('');
+}
+function removeGuest(id){
+  const g=guests.find(x=>x.id===id);
+  openConf('Remove guest','Remove '+g.name+'?',()=>{
+    guests=guests.filter(x=>x.id!==id);sendTo=sendTo.filter(x=>x!==id);
+    renderGuests();updGStats();renderSendTags();toast('Removed '+g.name);
+  });
+}
+function updGStats(){
+  document.getElementById('sg-tot').textContent=guests.length;
+  document.getElementById('sg-yes').textContent=guests.filter(g=>g.rsvp==='yes').length;
+  document.getElementById('sg-pend').textContent=guests.filter(g=>g.rsvp==='pending').length;
+  document.getElementById('sg-no').textContent=guests.filter(g=>g.rsvp==='no').length;
+}
+
+/* ── SHOPPING ── */
+function prevShImg(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{pendShImg=ev.target.result;document.getElementById('shprev').innerHTML=`<img src="${ev.target.result}" style="width:100%;height:100%;object-fit:cover;border-radius:7px">`;};
+  r.readAsDataURL(f);
+}
+function catE(c){return{Decorations:'🎈','Food & Drinks':'🍰',Games:'🎮',Favors:'🎁',Clothing:'👶','Baby Gear':'🍼',Other:'📦'}[c]||'📦'}
+function addShopItem(){
+  const name=document.getElementById('shname').value.trim();
+  if(!name){toast('Enter an item name');return;}
+  shopItems.push({id:shId++,name,cat:document.getElementById('shcat').value,link:document.getElementById('shlink').value.trim(),price:document.getElementById('shprice').value.trim(),note:document.getElementById('shnote').value.trim(),img:pendShImg,status:'needed',claimers:[]});
+  ['shname','shlink','shprice','shnote'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('shprev').innerHTML='<span style="font-size:1.1rem">🎀</span>';
+  pendShImg=null;renderShop();updShStats();toast('🛒 Added!');
+}
+function setShF(f,btn){shFilter=f;document.querySelectorAll('.fil').forEach(b=>b.classList.remove('act'));btn.classList.add('act');renderShop();}
+function renderShop(){
+  const q=(document.getElementById('shsearch').value||'').toLowerCase();
+  let items=shopItems.filter(i=>i.name.toLowerCase().includes(q)||i.cat.toLowerCase().includes(q));
+  if(shFilter!=='all')items=items.filter(i=>i.status===shFilter);
+  const el=document.getElementById('shoplist');
+  if(!items.length){el.innerHTML='<div style="text-align:center;padding:1.5rem;color:var(--muted);font-size:0.84rem">No items here 🍯</div>';return;}
+  el.innerHTML=items.map(i=>`
+    <div class="ic">
+      <div style="display:flex;align-items:flex-start;gap:9px;margin-bottom:0.5rem">
+        <div class="ith2">${i.img?`<img src="${i.img}">`:`<span style="font-size:1.1rem">${catE(i.cat)}</span>`}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:600;font-size:0.88rem">${i.name}</div>
+          <div style="font-size:0.74rem;color:var(--muted)">${i.cat}${i.price?' · '+i.price:''}</div>
+          ${i.link?`<a href="${i.link}" target="_blank" style="font-size:0.73rem;color:var(--hd);text-decoration:none;word-break:break-all">🔗 View link</a>`:''}
+          ${i.note?`<div style="font-size:0.73rem;color:var(--muted);margin-top:2px">${i.note}</div>`:''}
+        </div>
+        <button class="btn bx bsm" onclick="removeShopItem(${i.id})" style="color:var(--red);border:none;padding:4px 8px;min-height:32px;flex-shrink:0">✕</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        <span class="badge ${i.status==='bought'?'by':i.status==='claimed'?'bi':'bp2'}">${i.status==='bought'?'✅ Purchased':i.status==='claimed'?'🛒 Claimed':'⏳ Needed'}</span>
+        <button class="btn bx bsm" onclick="openClaim(${i.id})">${i.status==='bought'?'✏️ Update':'🙋 Log purchase'}</button>
+        ${i.status!=='needed'?`<button class="btn bx bsm" onclick="unclaim(${i.id})">Unmark</button>`:''}
+      </div>
+      ${i.claimers.length?`<div style="display:flex;align-items:center;gap:6px;margin-top:7px;padding-top:7px;border-top:0.5px solid var(--border);flex-wrap:wrap">
+        <span style="font-size:0.71rem;color:var(--muted)">Logged by:</span>
+        ${i.claimers.map((c,ci)=>`<span class="chip">${c.name} · ${c.status==='bought'?'Purchased':'Planning'}<span class="chipx" onclick="removeClaimer(${i.id},${ci})">✕</span></span>`).join('')}
+      </div>`:''}
+    </div>`).join('');
+}
+function openClaim(id){pendClaimId=id;const item=shopItems.find(x=>x.id===id);document.getElementById('claimitem').textContent='Item: '+item.name;document.getElementById('claimname').value='';document.getElementById('claimstatus').value='claimed';document.getElementById('claimmod').classList.add('open');}
+function submitClaim(){const name=document.getElementById('claimname').value.trim();if(!name){toast('Enter your name');return;}const status=document.getElementById('claimstatus').value;const item=shopItems.find(x=>x.id===pendClaimId);if(item){item.claimers.push({name,status});if(status==='bought')item.status='bought';else if(item.status==='needed')item.status='claimed';}closeModal('claimmod');renderShop();updShStats();toast('🎉 '+name+' logged '+(status==='bought'?'a purchase!':'interest!'));}
+function removeClaimer(iid,ci){const item=shopItems.find(x=>x.id===iid);if(!item)return;item.claimers.splice(ci,1);if(!item.claimers.some(c=>c.status==='bought'))item.status=item.claimers.length?'claimed':'needed';renderShop();updShStats();}
+function unclaim(id){const item=shopItems.find(x=>x.id===id);if(item){item.status='needed';item.claimers=[];}renderShop();updShStats();toast('Marked as still needed');}
+function removeShopItem(id){const item=shopItems.find(x=>x.id===id);openConf('Remove item','Remove "'+item.name+'"?',()=>{shopItems=shopItems.filter(x=>x.id!==id);renderShop();updShStats();toast('Item removed');});}
+function updShStats(){const t=shopItems.length,b=shopItems.filter(i=>i.status==='bought').length,n=shopItems.filter(i=>i.status==='needed').length;document.getElementById('sh-tot').textContent=t;document.getElementById('sh-bought').textContent=b;document.getElementById('sh-need').textContent=n;document.getElementById('sh-bar').style.width=(t?Math.round(b/t*100):0)+'%';}
+
+/* ── ACTIVITIES ── */
+function prevActImg(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{pendActImg=ev.target.result;document.getElementById('act-prev').innerHTML=`<img src="${ev.target.result}" style="width:100%;height:100%;object-fit:cover;border-radius:7px">`;};r.readAsDataURL(f);}
+function saveVoter(){const n=document.getElementById('voter-name').value.trim();if(!n){toast('Enter your name first');return;}voterName=n;document.getElementById('voter-saved').textContent='Voting as: '+n;document.getElementById('voter-saved').style.display='block';toast('👋 Voting as '+n+'!');}
+function addActivity(){
+  const name=document.getElementById('act-name').value.trim();if(!name){toast('Enter an activity name');return;}
+  activities.push({id:actId++,name,link:document.getElementById('act-link').value.trim(),desc:document.getElementById('act-desc').value.trim(),img:pendActImg,votes:[]});
+  ['act-name','act-link','act-desc'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('act-prev').innerHTML='<span style="font-size:1rem">🎮</span>';pendActImg=null;
+  renderActivities();updActStats();toast('🎈 Activity added!');
+}
+function toggleVote(id){
+  if(!voterName){toast('Enter your name above before voting!');return;}
+  const act=activities.find(a=>a.id===id);if(!act)return;
+  const idx=act.votes.indexOf(voterName);
+  if(idx>-1)act.votes.splice(idx,1);else act.votes.push(voterName);
+  renderActivities();updActStats();
+  toast(idx>-1?'Vote removed':'🐝 Voted for '+act.name+'!');
+}
+function removeActivity(id){const a=activities.find(x=>x.id===id);openConf('Remove activity','Remove "'+a.name+'"?',()=>{activities=activities.filter(x=>x.id!==id);renderActivities();updActStats();toast('Activity removed');});}
+function renderActivities(){
+  const el=document.getElementById('act-list');
+  if(!activities.length){el.innerHTML='<div style="text-align:center;padding:2rem;color:var(--muted);font-size:0.84rem">No activities yet! 🎈</div>';return;}
+  const sorted=[...activities].sort((a,b)=>b.votes.length-a.votes.length);
+  const maxV=sorted[0]?.votes.length||1;
+  el.innerHTML=sorted.map((a,rank)=>{
+    const voted=voterName&&a.votes.includes(voterName);
+    const pct=maxV>0?Math.round(a.votes.length/maxV*100):0;
+    return`<div class="act-card">
+      <div style="display:flex;align-items:flex-start;gap:10px">
+        <div class="act-thumb">${a.img?`<img src="${a.img}">`:`<span style="font-size:1.4rem">${['🎈','🎀','🎮','🧸','🍰','🌸','🎊'][a.id%7]}</span>`}</div>
+        <div style="flex:1;min-width:0">
+          ${rank===0&&a.votes.length>0?'<span style="font-size:0.63rem;background:var(--honey);color:var(--brown);border-radius:99px;padding:1px 7px;font-weight:600;display:inline-block;margin-bottom:3px">👑 Top pick</span>':''}
+          <div style="font-weight:600;font-size:0.9rem">${a.name}</div>
+          ${a.desc?`<div style="font-size:0.75rem;color:var(--muted);margin-top:2px">${a.desc}</div>`:''}
+          ${a.link?`<a href="${a.link}" target="_blank" style="font-size:0.73rem;color:var(--hd);text-decoration:none">🔗 View activity</a>`:''}
+          <div class="vote-bar-bg"><div class="vote-bar" style="width:${pct}%"></div></div>
+          <div style="font-size:0.7rem;color:var(--muted);margin-top:3px">${a.votes.length} vote${a.votes.length!==1?'s':''}${a.votes.length?' — '+a.votes.join(', '):''}</div>
+        </div>
+        <button class="btn bx bsm" onclick="removeActivity(${a.id})" style="color:var(--red);border:none;padding:4px 8px;min-height:32px;flex-shrink:0">✕</button>
+      </div>
+      <div style="margin-top:10px">
+        <button class="vote-btn ${voted?'voted':''}" onclick="toggleVote(${a.id})">🐝 ${voted?'Voted!':'Vote for this'}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function updActStats(){
+  document.getElementById('act-tot').textContent=activities.length;
+  document.getElementById('act-votes').textContent=activities.reduce((s,a)=>s+a.votes.length,0);
+  const top=[...activities].sort((a,b)=>b.votes.length-a.votes.length)[0];
+  document.getElementById('act-top').textContent=top&&top.votes.length>0?top.name:'—';
+}
+
+/* ── INVITES ── */
+function applyInvDetails(){
+  const raw=document.getElementById('idate').value;
+  invDets.date=raw?new Date(raw).toLocaleString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}):'';
+  invDets.loc=document.getElementById('iloc').value.trim();
+  invDets.rsvp=document.getElementById('irsvp').value.trim();
+  invDets.note=document.getElementById('inote').value.trim();
+  updateThumbTexts();renderBigPrev();toast('Previews updated!');
+}
+function getDS(){return invOverrides.date||invDets.date||'Date TBD';}
+function getLS(){return invOverrides.loc||invDets.loc||'Location TBD';}
+function getRS(){const r=invOverrides.rsvp||invDets.rsvp;return r?'RSVP: '+r:'RSVP TBD';}
+function updateThumbTexts(){
+  const ds=getDS(),ls=getLS(),rs=getRS();
+  for(let i=1;i<=4;i++){
+    const d=document.getElementById('t'+i+'d'),l=document.getElementById('t'+i+'l'),r=document.getElementById('t'+i+'r');
+    if(d)d.textContent=ds;if(l)l.textContent=ls;if(r)r.textContent=rs;
+  }
+}
+function openEditModal(){
+  document.getElementById('edit-headline').value=invOverrides.headline;
+  document.getElementById('edit-subtitle').value=invOverrides.subtitle;
+  document.getElementById('edit-date').value=invOverrides.date;
+  document.getElementById('edit-loc').value=invOverrides.loc;
+  document.getElementById('edit-rsvp').value=invOverrides.rsvp;
+  document.getElementById('editmod').classList.add('open');
+}
+function saveEdits(){
+  invOverrides.headline=document.getElementById('edit-headline').value.trim()||'Baby Shower';
+  invOverrides.subtitle=document.getElementById('edit-subtitle').value.trim()||'for Kalei';
+  invOverrides.date=document.getElementById('edit-date').value.trim();
+  invOverrides.loc=document.getElementById('edit-loc').value.trim();
+  invOverrides.rsvp=document.getElementById('edit-rsvp').value.trim();
+  closeModal('editmod');updateThumbTexts();renderBigPrev();toast('✏️ Invite updated!');
+}
+function selInv(i){
+  document.querySelectorAll('.ithumb').forEach((el,idx)=>el.classList.toggle('sel',idx===i));
+  invSel=i;renderBigPrev();document.getElementById('sharenote').textContent='';
+}
+function addCustomInv(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    const idx=4+customInvites.length;
+    customInvites.push({src:ev.target.result,name:f.name.split('.')[0],type:f.type});
+    const grid=document.getElementById('inv-thumbs');
+    const uploadSlot=document.getElementById('it-upload');
+    const div=document.createElement('div');
+    div.className='ithumb';div.id='it'+idx;
+    div.onclick=()=>selCustomInv(idx,ev.target.result,f.type);
+    div.innerHTML=`<div class="selbadge">✓</div>${f.type.startsWith('image/')?`<img src="${ev.target.result}" style="display:block;width:100%;height:110px;object-fit:cover">`:`<div style="height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--hl)"><span style="font-size:2rem">📄</span><div style="font-size:0.63rem;color:var(--brown);margin-top:4px;padding:0 6px;text-align:center">${f.name}</div></div>`}<div class="tlabel">${f.name.split('.')[0].slice(0,12)}</div>`;
+    grid.insertBefore(div,uploadSlot);
+    selCustomInv(idx,ev.target.result,f.type);
+    toast('✨ Custom invite added!');
+  };
+  r.readAsDataURL(f);e.target.value='';
+}
+let customSelSrc=null;
+function selCustomInv(idx,src,type){
+  document.querySelectorAll('.ithumb').forEach((el,i)=>el.classList.toggle('sel',el.id==='it'+idx));
+  invSel='custom';customSelSrc={src,type};renderBigPrev();
+}
+function getBigSVG(){
+  const ds=getDS(),ls=getLS(),rs=getRS(),hl=invOverrides.headline,sb=invOverrides.subtitle;
+  if(invSel==='custom'&&customSelSrc){
+    if(customSelSrc.type&&customSelSrc.type.startsWith('image/')){return`<img src="${customSelSrc.src}" style="display:block;width:100%;border-radius:8px">`;}
+    return`<div style="background:var(--hl);border-radius:8px;padding:2rem;text-align:center"><div style="font-size:2rem">📄</div><div style="font-size:0.8rem;color:var(--brown);margin-top:8px">Custom PDF invite</div></div>`;
+  }
+  const svgs=[
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 360" style="display:block;width:100%"><rect width="280" height="360" fill="#FFF8E7"/><rect x="10" y="10" width="260" height="340" rx="10" fill="none" stroke="#C47D0A" stroke-width="4"/><rect x="16" y="16" width="248" height="328" rx="8" fill="none" stroke="#C47D0A" stroke-width="1" stroke-dasharray="5,4"/><polygon points="70,30 88,20 106,30 106,52 88,62 70,52" fill="#F5A623" opacity=".7"/><polygon points="106,30 124,20 142,30 142,52 124,62 106,52" fill="#F5A623" opacity=".45"/><polygon points="174,30 192,20 210,30 210,52 192,62 174,52" fill="#F5A623" opacity=".55"/><ellipse cx="140" cy="130" rx="46" ry="42" fill="#F5A623"/><ellipse cx="108" cy="106" rx="18" ry="16" fill="#F5A623"/><ellipse cx="172" cy="106" rx="18" ry="16" fill="#F5A623"/><ellipse cx="108" cy="106" rx="13" ry="11" fill="#FACCAA"/><ellipse cx="172" cy="106" rx="13" ry="11" fill="#FACCAA"/><ellipse cx="140" cy="136" rx="25" ry="19" fill="#FACCAA"/><circle cx="129" cy="120" r="5" fill="#4A2800"/><circle cx="151" cy="120" r="5" fill="#4A2800"/><circle cx="130" cy="119" r="1.5" fill="white"/><circle cx="152" cy="119" r="1.5" fill="white"/><path d="M130 136 Q140 143 150 136" stroke="#4A2800" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="127" cy="133" rx="7" ry="4" fill="#E8A090" opacity=".7"/><ellipse cx="153" cy="133" rx="7" ry="4" fill="#E8A090" opacity=".7"/><path d="M104 162 Q140 172 176 162 L180 190 Q140 202 100 190 Z" fill="#E05C4B"/><rect x="119" y="194" width="42" height="32" rx="7" fill="#F5A623"/><rect x="114" y="191" width="52" height="9" rx="4" fill="#C47D0A"/><text x="140" y="217" font-family="Nunito,sans-serif" font-size="11" fill="#6B4C2A" text-anchor="middle" font-weight="700">HUNNY</text><text x="140" y="252" font-family="'Dancing Script',cursive" font-size="26" fill="#6B4C2A" text-anchor="middle">${hl}</text><text x="140" y="270" font-family="Nunito,sans-serif" font-size="13" fill="#8B6347" text-anchor="middle">${sb}</text><line x1="50" y1="278" x2="230" y2="278" stroke="#C47D0A" stroke-width="1" opacity=".5"/><text x="140" y="297" font-family="Nunito,sans-serif" font-size="11" fill="#6B4C2A" text-anchor="middle">${ds}</text><text x="140" y="315" font-family="Nunito,sans-serif" font-size="11" fill="#6B4C2A" text-anchor="middle">${ls}</text><text x="140" y="333" font-family="Nunito,sans-serif" font-size="10" fill="#8B6347" text-anchor="middle">${rs}</text></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 360" style="display:block;width:100%"><rect width="280" height="360" fill="#FDF6F0"/><circle cx="34" cy="34" r="18" fill="#F4C0D1"/><circle cx="30" cy="38" r="11" fill="#D4537E"/><ellipse cx="58" cy="18" rx="9" ry="16" fill="#6BAA5E" transform="rotate(-30 58 18)"/><circle cx="246" cy="34" r="18" fill="#F4C0D1"/><circle cx="250" cy="38" r="11" fill="#D4537E"/><circle cx="34" cy="326" r="18" fill="#F4C0D1"/><circle cx="30" cy="322" r="11" fill="#D4537E"/><circle cx="246" cy="326" r="18" fill="#F4C0D1"/><circle cx="250" cy="322" r="11" fill="#D4537E"/><circle cx="140" cy="118" r="16" fill="#F4C0D1"/><circle cx="140" cy="118" r="8" fill="#D4537E"/><circle cx="118" cy="114" r="11" fill="#F4C0D1"/><circle cx="162" cy="114" r="11" fill="#F4C0D1"/><circle cx="128" cy="98" r="11" fill="#F4C0D1"/><circle cx="152" cy="98" r="11" fill="#F4C0D1"/><ellipse cx="100" cy="120" rx="9" ry="15" fill="#6BAA5E" transform="rotate(-20 100 120)"/><ellipse cx="180" cy="120" rx="9" ry="15" fill="#6BAA5E" transform="rotate(20 180 120)"/><text x="140" y="158" font-family="Nunito,sans-serif" font-size="11" fill="#9C6B7A" text-anchor="middle">you are invited to a</text><text x="140" y="190" font-family="'Playfair Display',serif" font-size="28" fill="#7C3D52" text-anchor="middle" font-style="italic">${hl}</text><text x="140" y="212" font-family="Lora,serif" font-size="12" fill="#9C6B7A" text-anchor="middle">in honor of</text><text x="140" y="246" font-family="'Dancing Script',cursive" font-size="32" fill="#D4537E" text-anchor="middle">${sb.replace('for ','')}</text><line x1="60" y1="256" x2="220" y2="256" stroke="#D4537E" stroke-width="1" opacity=".5"/><text x="140" y="278" font-family="Lora,serif" font-size="11" fill="#7C3D52" text-anchor="middle">${ds}</text><text x="140" y="296" font-family="Lora,serif" font-size="11" fill="#7C3D52" text-anchor="middle">${ls}</text><text x="140" y="316" font-family="Lora,serif" font-size="10" fill="#9C6B7A" text-anchor="middle">${rs}</text></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 360" style="display:block;width:100%"><rect width="280" height="360" fill="#FAFAFA"/><rect x="0" y="0" width="280" height="14" fill="#F5A623"/><rect x="0" y="346" width="280" height="14" fill="#F5A623"/><line x1="34" y1="34" x2="34" y2="140" stroke="#F5A623" stroke-width="1.5" opacity=".4"/><line x1="246" y1="220" x2="246" y2="326" stroke="#F5A623" stroke-width="1.5" opacity=".4"/><circle cx="34" cy="34" r="5" fill="#F5A623" opacity=".5"/><circle cx="246" cy="220" r="5" fill="#F5A623" opacity=".5"/><text x="140" y="78" font-family="Nunito,sans-serif" font-size="10" fill="#888780" text-anchor="middle" letter-spacing="2">PLEASE JOIN US FOR A</text><text x="140" y="148" font-family="'Dancing Script',cursive" font-size="42" fill="#F5A623" text-anchor="middle">${hl}</text><text x="140" y="175" font-family="Nunito,sans-serif" font-size="12" fill="#888780" text-anchor="middle">FOR</text><text x="140" y="218" font-family="Nunito,sans-serif" font-size="34" fill="#2C2C2A" font-weight="600" text-anchor="middle">${sb.replace('for ','')}</text><line x1="54" y1="230" x2="226" y2="230" stroke="#F5A623" stroke-width="2"/><text x="140" y="260" font-family="Nunito,sans-serif" font-size="11" fill="#5F5E5A" text-anchor="middle">${ds}</text><text x="140" y="280" font-family="Nunito,sans-serif" font-size="11" fill="#5F5E5A" text-anchor="middle">${ls}</text><text x="140" y="300" font-family="Nunito,sans-serif" font-size="10" fill="#888780" text-anchor="middle">${rs}</text></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 360" style="display:block;width:100%"><rect width="280" height="360" fill="#FBF6EE"/><path d="M54 360 L54 158 Q54 54 140 54 Q226 54 226 158 L226 360" fill="none" stroke="#C47B5A" stroke-width="3" opacity=".3"/><ellipse cx="54" cy="156" rx="7" ry="20" fill="#8BA888" transform="rotate(-30 54 156)" opacity=".8"/><ellipse cx="226" cy="156" rx="7" ry="20" fill="#8BA888" transform="rotate(30 226 156)" opacity=".8"/><circle cx="140" cy="54" r="14" fill="#C47B5A" opacity=".22"/><circle cx="140" cy="54" r="9" fill="#C47B5A" opacity=".38"/><text x="140" y="108" font-family="Lora,serif" font-size="11" fill="#8B6347" text-anchor="middle" font-style="italic">a little one is on the way</text><text x="140" y="168" font-family="'Dancing Script',cursive" font-size="38" fill="#5C3D1E" text-anchor="middle">${hl}</text><text x="140" y="238" font-family="'Dancing Script',cursive" font-size="40" fill="#C47B5A" text-anchor="middle">${sb.replace('for ','')}</text><line x1="70" y1="248" x2="124" y2="248" stroke="#8BA888" stroke-width="1.2"/><circle cx="140" cy="248" r="3.5" fill="#C47B5A"/><line x1="156" y1="248" x2="210" y2="248" stroke="#8BA888" stroke-width="1.2"/><text x="140" y="272" font-family="Lora,serif" font-size="11" fill="#5C3D1E" text-anchor="middle">${ds}</text><text x="140" y="292" font-family="Lora,serif" font-size="11" fill="#5C3D1E" text-anchor="middle">${ls}</text><text x="140" y="312" font-family="Lora,serif" font-size="10" fill="#8B6347" text-anchor="middle">${rs}</text></svg>`
+  ];
+  return svgs[invSel]||svgs[0];
+}
+function renderBigPrev(){document.getElementById('bigprev').innerHTML=getBigSVG();}
+
+function buildText(){
+  const name=document.getElementById('recname').value.trim();
+  const g=name?'Hi '+name+'!\n\n':'';
+  return`${g}You're invited to Kalei's Baby Shower! 🎀🐝\n\n📅 ${getDS()}\n📍 ${getLS()}\n${invDets.rsvp||invOverrides.rsvp?'📲 '+(invOverrides.rsvp||invDets.rsvp)+'\n':''}${invDets.note?'\n'+invDets.note+'\n':''}\nCan't wait to celebrate with you!`;
+}
+function doEmail(){
+  const c=document.getElementById('reccontact').value.trim();
+  const to=c.includes('@')?encodeURIComponent(c):'';
+  window.location.href=`mailto:${to}?subject=${encodeURIComponent("You're invited to Kalei's Baby Shower! 🐝")}&body=${encodeURIComponent(buildText())}`;
+  document.getElementById('sharenote').textContent='📧 Your email app should open with the invite ready!';
+  toast('Opening email app...');
+}
+function doSMS(){
+  const c=document.getElementById('reccontact').value.trim();
+  const phone=!c.includes('@')&&c?c.replace(/\D/g,''):'';
+  window.location.href=`sms:${phone}?body=${encodeURIComponent(buildText())}`;
+  document.getElementById('sharenote').textContent='💬 Messages app should open — works best on mobile!';
+  toast('Opening messages...');
+}
+function doCopy(){
+  navigator.clipboard.writeText(buildText())
+    .then(()=>{toast('📋 Copied!');document.getElementById('sharenote').textContent='Paste into iMessage, WhatsApp, email, or anywhere!';})
+    .catch(()=>toast('Try the email or SMS option instead'));
+}
+
+/* ── SEND LIST ── */
+function renderSendDrop(){
+  const q=(document.getElementById('sendq').value||'').toLowerCase();
+  const avail=guests.filter(g=>g.email&&!sendTo.includes(g.id)&&(g.name.toLowerCase().includes(q)||g.email.toLowerCase().includes(q)));
+  const dd=document.getElementById('senddrop');
+  if(!avail.length){dd.style.display='none';return;}
+  dd.style.display='block';
+  dd.innerHTML=avail.map(g=>`
+    <div onclick="addToSend(${g.id})" style="padding:10px 12px;cursor:pointer;font-size:0.84rem;border-bottom:0.5px solid var(--border);display:flex;align-items:center;gap:8px;min-height:48px">
+      <div class="avatar" style="width:28px;height:28px;font-size:0.7rem;flex-shrink:0">${ini(g.name)}</div>
+      <div style="min-width:0">
+        <div style="font-weight:600">${g.name}</div>
+        <div style="font-size:0.72rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${g.email}</div>
+      </div>
+    </div>`).join('');
+}
+function addToSend(id){if(!sendTo.includes(id))sendTo.push(id);document.getElementById('sendq').value='';document.getElementById('senddrop').style.display='none';renderSendTags();}
+function addAllGuests(){guests.filter(g=>g.email&&!sendTo.includes(g.id)).forEach(g=>sendTo.push(g.id));renderSendTags();toast('All guests added!');}
+function renderSendTags(){document.getElementById('sendtags').innerHTML=sendTo.map(id=>{const g=guests.find(x=>x.id===id);if(!g)return'';return`<span class="gtag">${g.name}<span class="gtag-x" onclick="removeFromSend(${id})">✕</span></span>`;}).join('');}
+function removeFromSend(id){sendTo=sendTo.filter(x=>x!==id);renderSendTags();}
+function sendInvites(){
+  if(!sendTo.length){toast('Add guests first');return;}
+  const names=sendTo.map(id=>guests.find(g=>g.id===id)?.name).filter(Boolean).join(', ');
+  openConf('Send invites','Send to: '+names+'?',()=>{
+    sendTo.forEach(id=>{const g=guests.find(x=>x.id===id);if(g)g.invited=true;});
+    toast('🐝 Invites sent to '+sendTo.length+' guests!');
+    sendTo=[];renderSendTags();renderGuests();
+  });
+}
+
+/* ── RSVP ── */
+function renderRsvp(){
+  const el=document.getElementById('rlist');
+  if(!guests.length){el.innerHTML='<div style="text-align:center;padding:1.5rem;color:var(--muted);font-size:0.84rem">Add guests first!</div>';return;}
+  el.innerHTML=guests.map(g=>`
+    <div class="gi">
+      <div class="avatar">${ini(g.name)}</div>
+      <div style="flex:1;min-width:0">
+        <div class="gn">${g.name}</div>
+        <div class="ge">${g.email||'No email'}</div>
+      </div>
+      <select onchange="setRsvp(${g.id},this.value)" style="width:110px;margin:0;font-size:0.8rem;padding:0.35rem 0.5rem;flex-shrink:0">
+        <option value="pending" ${g.rsvp==='pending'?'selected':''}>⏳ Pending</option>
+        <option value="yes" ${g.rsvp==='yes'?'selected':''}>✅ Yes</option>
+        <option value="no" ${g.rsvp==='no'?'selected':''}>❌ No</option>
+        <option value="maybe" ${g.rsvp==='maybe'?'selected':''}>🤔 Maybe</option>
+      </select>
+    </div>`).join('');
+  updRsvp();
+}
+function setRsvp(id,val){const g=guests.find(x=>x.id===id);if(g)g.rsvp=val;updGStats();updRsvp();}
+function updRsvp(){
+  const yes=guests.filter(g=>g.rsvp==='yes').length,no=guests.filter(g=>g.rsvp==='no').length,maybe=guests.filter(g=>g.rsvp==='maybe').length,pend=guests.filter(g=>g.rsvp==='pending').length;
+  document.getElementById('ry').textContent=yes;document.getElementById('rn').textContent=no;document.getElementById('rm').textContent=maybe;document.getElementById('rp').textContent=pend;
+  const pct=Math.round((yes+no+maybe)/(guests.length||1)*100);
+  document.getElementById('rbar').style.width=pct+'%';document.getElementById('rpct').textContent=pct+'% responded';
+}
+
+/* ── UPLOADS ── */
+function handleGal(e){
+  const files=Array.from(e.target.files);
+  const cap=document.getElementById('galcap').value;
+  const grid=document.getElementById('gallery');
+  files.forEach(f=>{
+    const div=document.createElement('div');
+    div.style.cssText='aspect-ratio:1;border-radius:8px;border:0.5px solid var(--border);overflow:hidden;position:relative;background:var(--hl);display:flex;align-items:center;justify-content:center';
+    if(f.type.startsWith('image/')){
+      const r=new FileReader();
+      r.onload=ev=>{div.innerHTML=`<img src="${ev.target.result}" style="width:100%;height:100%;object-fit:cover">${cap?`<div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.42);color:white;font-size:0.61rem;padding:3px 5px;text-align:center">${cap}</div>`:''}`};
+      r.readAsDataURL(f);
+    }else{div.innerHTML=`<div style="text-align:center"><div style="font-size:1rem">📄</div><div style="font-size:0.61rem;color:var(--muted);padding:4px;word-break:break-all">${f.name}</div></div>`;}
+    grid.appendChild(div);toast('🍯 '+f.name+' uploaded!');
+  });
+  document.getElementById('galcap').value='';e.target.value='';
+}
+
+/* ── GIFTS ── */
+function renderGifts(){
+  const el=document.getElementById('giftlist');
+  if(!gifts.length){el.innerHTML='<div style="text-align:center;padding:1rem;color:var(--muted);font-size:0.84rem">No gift notes yet</div>';return;}
+  el.innerHTML=gifts.map((g,i)=>`<div class="gi"><span style="font-size:1rem">🎁</span><span style="flex:1;font-size:0.85rem">${g}</span><button class="btn bx bsm" onclick="removeGift(${i})" style="color:var(--red);border:none;padding:4px 8px;min-height:32px">✕</button></div>`).join('');
+}
+function addGift(){const v=document.getElementById('giftinput').value.trim();if(!v){toast('Enter a gift idea');return;}gifts.push(v);document.getElementById('giftinput').value='';renderGifts();toast('🎁 Gift added!');}
+function removeGift(i){gifts.splice(i,1);renderGifts();}
+</script>
+</body>
+</html>
